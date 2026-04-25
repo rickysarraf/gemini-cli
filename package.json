@@ -1,6 +1,6 @@
 {
   "name": "@google/gemini-cli",
-  "version": "0.40.1",
+  "version": "0.40.1-rrs.1",
   "engines": {
     "node": ">=20.0.0"
   },
@@ -149,6 +149,7 @@
     "node-fetch-native": "^1.6.7",
     "proper-lockfile": "^4.1.2",
     "punycode": "^2.3.1",
+    "chokidar": "^4.0.0",
     "simple-git": "^3.28.0"
   },
   "optionalDependencies": {
