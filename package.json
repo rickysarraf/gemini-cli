@@ -1,6 +1,6 @@
 {
   "name": "@google/gemini-cli",
-  "version": "0.40.1-rrs.3",
+  "version": "0.40.1-rrs.4",
   "engines": {
     "node": ">=20.0.0"
   },
