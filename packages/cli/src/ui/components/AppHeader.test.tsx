@@ -339,4 +339,50 @@ describe('<AppHeader />', () => {
     expect(lastFrame()).toContain('SC2');
     unmount();
   });
+
+  it('should show green Infra badge when CAMP_INFRA_STATUS is PASS', async () => {
+    process.env['CAMP_VERSION'] = '3.9.4';
+    process.env['CAMP_INFRA_STATUS'] = 'PASS';
+
+    const mockConfig = makeFakeConfig();
+    const { lastFrame, waitUntilReady, unmount } = await renderWithProviders(
+      <AppHeader version="1.0.0" />,
+      { config: mockConfig },
+    );
+    await waitUntilReady();
+
+    expect(lastFrame()).toContain('Infra');
+    unmount();
+  });
+
+  it('should show red Infra badge when CAMP_INFRA_STATUS is FAIL', async () => {
+    process.env['CAMP_VERSION'] = '3.9.4';
+    process.env['CAMP_INFRA_STATUS'] = 'FAIL';
+
+    const mockConfig = makeFakeConfig();
+    const { lastFrame, waitUntilReady, unmount } = await renderWithProviders(
+      <AppHeader version="1.0.0" />,
+      { config: mockConfig },
+    );
+    await waitUntilReady();
+
+    expect(lastFrame()).toContain('Infra');
+    unmount();
+  });
+
+  it('should show stale Infra badge when CAMP_INFRA_STATUS is STALE', async () => {
+    process.env['CAMP_VERSION'] = '3.9.4';
+    process.env['CAMP_INFRA_STATUS'] = 'STALE';
+
+    const mockConfig = makeFakeConfig();
+    const { lastFrame, waitUntilReady, unmount } = await renderWithProviders(
+      <AppHeader version="1.0.0" />,
+      { config: mockConfig },
+    );
+    await waitUntilReady();
+
+    expect(lastFrame()).toContain('Infra');
+    expect(lastFrame()).toContain('stale');
+    unmount();
+  });
 });

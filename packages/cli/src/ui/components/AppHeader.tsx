@@ -111,7 +111,10 @@ export const AppHeader = ({ version, showDetails = true }: AppHeaderProps) => {
   const campAgent = process.env['CAMP_AGENT_NAME'];
   const campCode = process.env['CAMP_AGENT_CODE'];
   const campSC2Warn = process.env['CAMP_SC2_STATUS'] === 'WARN';
-  const campInfraFail = process.env['CAMP_INFRA_STATUS'] === 'FAIL';
+  const campInfraStatus = process.env['CAMP_INFRA_STATUS'];
+  const campInfraPass = campInfraStatus === 'PASS';
+  const campInfraFail = campInfraStatus === 'FAIL';
+  const campInfraStale = campInfraStatus === 'STALE';
 
   const renderMetadata = (isBelow = false) => (
     <Box marginLeft={isBelow ? 0 : 2} flexDirection="column">
@@ -142,7 +145,9 @@ export const AppHeader = ({ version, showDetails = true }: AppHeaderProps) => {
           {campCode && <Text color={theme.text.secondary}> ({campCode})</Text>}
           <Text color={theme.text.secondary}> · CAMP v{campVersion}</Text>
           {campSC2Warn && <Text color="yellow"> · SC2: ⚠</Text>}
+          {campInfraPass && <Text color="green"> · Infra: ✅</Text>}
           {campInfraFail && <Text color="red"> · Infra: ❌</Text>}
+          {campInfraStale && <Text color="yellow"> · Infra: ⚠️ (stale)</Text>}
         </Box>
       )}
 
